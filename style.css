@@ -1,0 +1,243 @@
+:root {
+    --primary-color: #0F5132;
+    /* Deep Islamic Green */
+    --secondary-color: #D4AF37;
+    /* Gold */
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --font-heading: 'Reem Kufi', sans-serif;
+    --font-body: 'Amiri', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    background-image:
+        radial-gradient(#0F5132 0.5px, transparent 0.5px),
+        radial-gradient(#0F5132 0.5px, #f8f9fa 0.5px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-primary);
+}
+
+.container {
+    padding: 20px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.calendar-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    position: relative;
+    border: 2px solid rgba(212, 175, 55, 0.2);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+}
+
+.calendar-card:hover {
+    transform: translateY(-5px);
+}
+
+.decorative-header {
+    background: var(--primary-color);
+    color: var(--secondary-color);
+    padding: 2rem 1rem;
+    text-align: center;
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+}
+
+.ornament {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+h1 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.date-display {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(180deg, rgba(15, 81, 50, 0.05) 0%, transparent 100%);
+}
+
+.today {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.current-date {
+    font-size: 3rem;
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    font-weight: 700;
+    direction: ltr;
+    /* To keep numbers ordered correctly visually if needed, but Arabic reads RTL. Let's stick strictly to content flow. */
+    unicode-bidi: embed;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.gregorian-date {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-family: var(--font-heading);
+    opacity: 0.8;
+}
+
+.month-info {
+    padding: 2rem;
+    text-align: center;
+    border-top: 1px dashed rgba(15, 81, 50, 0.2);
+}
+
+.month-info h2 {
+    color: var(--primary-color);
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.month-info p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.decorative-footer {
+    height: 10px;
+    background: var(--primary-color);
+    background-image: repeating-linear-gradient(45deg,
+            var(--secondary-color),
+            var(--secondary-color) 10px,
+            var(--primary-color) 10px,
+            var(--primary-color) 20px);
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .current-date {
+        font-size: 2.5rem;
+    }
+}
+
+/* Button Style */
+.action-btn {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: var(--font-heading);
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 1rem;
+    transition: background-color 0.3s;
+}
+
+.action-btn:hover {
+    background-color: #bfa13f;
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    border: 2px solid var(--secondary-color);
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+/* Calendar Grid */
+.calendar-grid-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendar-day {
+    padding: 10px 5px;
+    background-color: rgba(15, 81, 50, 0.05);
+    border-radius: 5px;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+}
+
+.calendar-day.empty {
+    background: none;
+}
+
+.calendar-day.today-marker {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+}
